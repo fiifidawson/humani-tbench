@@ -1,14 +1,22 @@
 <div align="center">
 
-# CHITCHAT
+# Humani-TBench
 
 [![CI](https://github.com/fiifidawson/humani-tbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fiifidawson/humani-tbench/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml) [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![Built on mmore](https://img.shields.io/badge/built%20on-mmore-f7cb46.svg)](https://github.com/EPFLiGHT/mmore) [![Open-weight models](https://img.shields.io/badge/models-open--weight-2ea44f.svg)](docs/MODELS.md) [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-orange.svg)](#known-limits)
 
-*ArCHitectures for Interpretable & Transparent Continuous Humanitarian Alignment in chatbot Technologies*
+*A benchmark for humanitarian evidence reviews, and the open pipeline that runs them*
 
 </div>
 
-CHITCHAT is a literature-review pipeline built on [mmore](https://github.com/EPFLiGHT/mmore). You ask a research question. It:
+Humani-TBench has two parts:
+
+- **The pipeline**, which works today: it takes a research question, finds and screens the papers, and writes a decision brief with its sources.
+- **The benchmark**, which is planned: it will score a system's search and screening against published humanitarian reviews. There is no dataset and there are no scores yet.
+
+> [!NOTE]
+> This project was called CHITCHAT (*ArCHitectures for Interpretable & Transparent Continuous Humanitarian Alignment in chatbot Technologies*). The command is still `chitchat`, and some docs still use the old name.
+
+The pipeline is built on [mmore](https://github.com/EPFLiGHT/mmore). You ask a research question. It:
 
 1. turns your question into a boolean search, which you check and refine;
 2. finds papers in OpenAlex, Europe PMC, arXiv and Google Scholar, and reads your own documents;
@@ -34,6 +42,7 @@ It is a research project of the LiGHT lab at EPFL, with the ICRC.
 | [docs/RCP.md](docs/RCP.md) | Run a full review on EPFL RCP with one H100: setup, running in the background, results |
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Look up a command |
 | [docs/PIPELINE.md](docs/PIPELINE.md) | Understand what each stage does, skips and reuses |
+| [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md) | Comment on the plan for the benchmark (draft, nothing built yet) |
 | [docs/USE_CASES.md](docs/USE_CASES.md) | See what the pipeline is for, with fictional sample documents |
 | [WEB_APP_BRIEF.md (humani-t)](https://github.com/fiifidawson/humani-t/blob/main/docs/WEB_APP_BRIEF.md) | Plan a secure web version: the workflow, the data and the security rules |
 | [docs/WEB_APP_REFERENCE.md](docs/WEB_APP_REFERENCE.md) | Build the web version: services, the agent loop, the decision-brief screens, the API |
