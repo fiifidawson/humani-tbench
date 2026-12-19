@@ -126,9 +126,38 @@ Below, `$S` means that folder. Keep everything on it: the folder you land in ins
     Once the log moves, press `Ctrl+c` and disconnect. The run carries on.
 
     - ⚠ Keep `uv run` in front of `chitchat`.
-    - ⚠ If the shell prints `[2]` or higher, another background job exists. `ps aux | grep -E "[v]llm serve|[c]hitchat run"` should show one of each. Stop a second `chitchat run` with `kill <PID>`.
+    - ⚠ If the shell prints `[2]` or higher, another background job exists. `ps aux | grep -E "[v]llm serve|[c]hitchat run"` should show one vLLM server and one `chitchat run` per run folder. Two runs on the same folder clash: stop the extra one with `kill <PID>`.
     - A Google Scholar warning is expected: Scholar blocks scripts. The other sources carry on.
     - If the run stops for any reason (an error, a killed process, a stopped job), run the same `nohup uv run chitchat run -c runs/<folder>/pipeline.yaml ...` line again. Stages already done are skipped, and screening carries on with the papers not screened yet.
+
+### Several questions at once
+
+Each run has its own folder and its own search index, so runs don't mix. Share one vLLM server between them: a second copy of the model doesn't fit next to the first on one H100. Each run sends at most 8 requests at a time and the server takes 64, so 3 or 4 runs fit.
+
+1. Plan each question, one after the other (planning asks you questions):
+
+   ```bash
+   uv run chitchat search -c configs/pipeline.rcp.yaml --plan-only "Question 1"
+   uv run chitchat search -c configs/pipeline.rcp.yaml --plan-only "Question 2"
+   ```
+
+2. Start each run in the background, with its own log:
+
+   ```bash
+   nohup uv run chitchat run -c runs/<folder-1>/pipeline.yaml > $S/run-1.log 2>&1 &
+   nohup uv run chitchat run -c runs/<folder-2>/pipeline.yaml > $S/run-2.log 2>&1 &
+   ```
+
+3. Follow them with `tail -f $S/run-1.log`, and check them with `ps aux | grep "[c]hitchat run"`. To carry on after a stop, rerun that run's line.
+
+- Screening in each run is slower than alone, because the GPU is shared. In total you still save time: one run searches and downloads while another screens.
+- ⚠ Each run keeps the paper sources' rate limits, but the limits don't add up across runs: two runs searching at once hit arXiv twice as often, and it may refuse some requests. Start the next run once the previous one has reached screening.
+- With two GPUs (`--gpu 2` when you submit the job), start one server per GPU, then set `llm.base_url` in each run's `pipeline.yaml` to `http://localhost:8000/v1` or `http://localhost:8001/v1`:
+
+  ```bash
+  CUDA_VISIBLE_DEVICES=0 nohup vllm serve <same options as step 9> --port 8000 > $S/vllm-0.log 2>&1 &
+  CUDA_VISIBLE_DEVICES=1 nohup vllm serve <same options as step 9> --port 8001 > $S/vllm-1.log 2>&1 &
+  ```
 
 ## E. Coming back
 
