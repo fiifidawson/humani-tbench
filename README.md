@@ -42,6 +42,7 @@ It is a research project of the LiGHT lab at EPFL, with the ICRC.
 | [docs/RCP.md](docs/RCP.md) | Run a full review on EPFL RCP with one H100: setup, running in the background, results |
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Look up a command |
 | [docs/PIPELINE.md](docs/PIPELINE.md) | Understand what each stage does, skips and reuses |
+| [docs/BENCHMARK_PLAN.md](docs/BENCHMARK_PLAN.md) | Comment on the plan for the benchmark (draft, nothing built yet) |
 | [docs/USE_CASES.md](docs/USE_CASES.md) | See what the pipeline is for, with fictional sample documents |
 | [WEB_APP_BRIEF.md (humani-t)](https://github.com/fiifidawson/humani-t/blob/main/docs/WEB_APP_BRIEF.md) | Plan a secure web version: the workflow, the data and the security rules |
 | [docs/WEB_APP_REFERENCE.md](docs/WEB_APP_REFERENCE.md) | Build the web version: services, the agent loop, the decision-brief screens, the API |
