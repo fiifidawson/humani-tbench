@@ -61,8 +61,8 @@ Close PowerShell and open a new one.
 
 ```powershell
 cd $HOME
-git clone https://github.com/fiifidawson/CHITCHAT.git
-cd CHITCHAT
+git clone https://github.com/fiifidawson/humani-tbench.git
+cd humani-tbench
 ```
 
 **Check:** `dir` lists `pyproject.toml`, `configs` and `src`.
@@ -148,7 +148,7 @@ The configs use `index.db_uri: auto`, which means `http://127.0.0.1:19530` on Wi
 ### 8. Run the checks
 
 ```powershell
-cd $HOME\CHITCHAT
+cd $HOME\humani-tbench
 uv run pytest
 uv run chitchat run -c configs/pipeline.smoke.yaml --stages queries
 ```
@@ -185,8 +185,8 @@ Close the terminal and open a new one. (With Homebrew, `brew install uv` works t
 
 ```bash
 cd ~
-git clone https://github.com/fiifidawson/CHITCHAT.git
-cd CHITCHAT
+git clone https://github.com/fiifidawson/humani-tbench.git
+cd humani-tbench
 ```
 
 **Check:** `ls` lists `pyproject.toml`, `configs` and `src`.
@@ -252,7 +252,7 @@ and set `index.db_uri: http://127.0.0.1:19530` in the configs you use.
 ### 8. Run the checks
 
 ```bash
-cd ~/CHITCHAT
+cd ~/humani-tbench
 uv run pytest
 uv run chitchat run -c configs/pipeline.smoke.yaml --stages queries
 ```
